@@ -3,7 +3,6 @@ cat /dev/null > ~/.bash_history && history -c && unset HISTFILE && exit
 08/
 ├── node-config.yaml
 ├── node-pod.yaml
-├── README.md
 └── requirement.txt
 
 >>Step 1: Clone the repository and enter the project folder
