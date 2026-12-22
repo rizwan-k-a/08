@@ -36,3 +36,19 @@ curl http://localhost:3000
 
 >>Expected output:
 Hello from Node.js running inside Kubernetes!
+
+>>Prerequisites (run only if git, docker, kubectl, or minikube are not installed on Ubuntu)
+
+sudo apt update
+sudo apt install -y git docker.io curl
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER && newgrp docker
+
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+
+curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+sudo install minikube-linux-amd64 /usr/local/bin/minikube
+rm -f kubectl minikube-linux-amd64
+
+minikube start --driver=docker
