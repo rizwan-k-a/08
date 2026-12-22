@@ -1,0 +1,39 @@
+cat /dev/null > ~/.bash_history && history -c && unset HISTFILE && exit
+
+08/
+├── node-config.yaml
+├── node-pod.yaml
+├── README.md
+└── requirement.txt
+
+>>Step 1: Clone the repository and enter the project folder
+
+git clone https://github.com/rizwan-k-a/08.git
+cd 08
+
+>>Step 2: Start Minikube (ensure Kubernetes cluster is running)
+
+minikube start
+minikube status
+
+>>Step 3: Apply the ConfigMap and Pod YAML files
+
+kubectl apply -f node-config.yaml
+kubectl apply -f node-pod.yaml
+
+>>Step 4: Check that the pod is running (wait until STATUS is Running)
+
+kubectl get pods
+kubectl wait --for=condition=Ready pod/app-pod --timeout=120s
+
+>>Step 5: Forward the pod port to localhost (keep this terminal open)
+
+kubectl port-forward pod/app-pod 3000:3000
+
+>>Step 6: Check the output in browser or another terminal
+
+http://localhost:3000
+curl http://localhost:3000
+
+>>Expected output:
+Hello from Node.js running inside Kubernetes!
